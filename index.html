@@ -262,7 +262,7 @@
             border: 0;
         }
         
-        /* ⭐⭐⭐ КНОПКИ КАРТ ⭐⭐⭐ */
+        /* ⭐⭐⭐ КНОПКИ КАРТ (ИСПРАВЛЕННЫЕ ССЫЛКИ) ⭐⭐⭐ */
         .map-buttons {
             display: flex;
             gap: clamp(10px, 2vw, 15px);
@@ -335,7 +335,7 @@
             font-family: 'Inter', 'Arial', sans-serif;
         }
         
-        /* ⭐⭐⭐ МУЗЫКА ⭐⭐⭐ */
+        /* ⭐⭐⭐ КРУГЛАЯ КНОПКА МУЗЫКИ ⭐⭐⭐ */
         .music-player {
             position: fixed;
             bottom: 30px;
@@ -344,24 +344,29 @@
         }
         
         .music-btn {
-            font-family: 'Inter', 'Arial', sans-serif;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
             background: white;
             border: 2px solid #bf9e5f;
-            padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 25px);
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
             color: #1a1a1a;
-            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            font-size: 1.5rem;
             transition: all 0.3s;
-            font-weight: 500;
-            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
         
         .music-btn:hover {
             background: #bf9e5f;
             color: white;
+            transform: scale(1.1);
+        }
+        
+        .music-btn span {
+            display: none;
         }
         
         /* ⭐⭐⭐ ФУТЕР ⭐⭐⭐ */
@@ -409,13 +414,14 @@
             }
             
             .music-player {
-                left: 20px;
+                bottom: 20px;
                 right: 20px;
             }
             
             .music-btn {
-                width: 100%;
-                justify-content: center;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
             }
         }
         
@@ -438,9 +444,9 @@
             <div class="hero-pre">ART DECO WEDDING</div>
             
             <h1 class="hero-names">
-                <span class="hero-name">АЙБЕК</span>
+                <span>АЙБЕК</span>
                 <span class="hero-and">&</span>
-                <span class="hero-name">АЙГЕРИМ</span>
+                <span>АЙГЕРИМ</span>
             </h1>
             
             <div class="hero-date">26 июня 2026</div>
@@ -491,11 +497,11 @@
                 <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor" loading="lazy"></iframe>
             </div>
             
-            <!-- КНОПКИ КАРТ -->
+            <!-- КНОПКИ КАРТ (ИСПРАВЛЕННЫЕ ССЫЛКИ) -->
             <div class="map-buttons">
-                <a href="#" class="map-btn"><i class="fas fa-map"></i> Яндекс Карты</a>
-                <a href="#" class="map-btn"><i class="fab fa-google"></i> Google Maps</a>
-                <a href="#" class="map-btn"><i class="fas fa-location-dot"></i> 2GIS</a>
+                <a href="https://yandex.ru/maps/?text=Алматы%20Достык%20150" target="_blank" class="map-btn"><i class="fas fa-map"></i> Яндекс Карты</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Достык+150+Алматы" target="_blank" class="map-btn"><i class="fab fa-google"></i> Google Maps</a>
+                <a href="https://2gis.kz/almaty/search/Достык%20150" target="_blank" class="map-btn"><i class="fas fa-location-dot"></i> 2GIS</a>
             </div>
             
             <!-- КОНТАКТЫ -->
@@ -516,17 +522,18 @@
         <div style="margin-top: 30px; font-style: italic;">Элегантность вне времени</div>
     </footer>
     
-    <!-- МУЗЫКА -->
+    <!-- ⭐⭐⭐ КРУГЛАЯ КНОПКА МУЗЫКИ ⭐⭐⭐ -->
     <div class="music-player">
         <button class="music-btn" id="musicToggle">
-            <i class="fas fa-music"></i> <span>Джаз</span>
+            <i class="fas fa-music"></i>
         </button>
         <audio id="bgMusic" loop preload="auto">
-            <source src="https://assets.mixkit.co/music/493/493.mp3" type="audio/mpeg">
+            <source src="https://assets.mixkit.co/music/672/672.mp3" type="audio/mpeg">
         </audio>
     </div>
     
     <script>
+        // ТАЙМЕР
         function updateTimer() {
             const wedding = new Date('2026-06-26T18:00:00').getTime();
             const now = new Date().getTime();
@@ -540,25 +547,44 @@
         updateTimer();
         setInterval(updateTimer, 1000);
         
-        let playing = false;
+        // МУЗЫКА С ПЛАВНЫМ НАРАСТАНИЕМ
+        let isPlaying = false;
         const music = document.getElementById('bgMusic');
         const btn = document.getElementById('musicToggle');
         
+        // Устанавливаем начальную громкость
+        music.volume = 0;
+        
+        function fadeIn() {
+            let volume = 0;
+            const interval = setInterval(() => {
+                if (volume < 1) {
+                    volume += 0.05;
+                    music.volume = volume;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 100);
+        }
+        
         btn.addEventListener('click', () => {
-            if(playing) {
+            if (isPlaying) {
                 music.pause();
-                btn.innerHTML = '<i class="fas fa-music"></i> <span>Джаз</span>';
+                btn.innerHTML = '<i class="fas fa-music"></i>';
             } else {
                 music.play();
-                btn.innerHTML = '<i class="fas fa-pause"></i> <span>Пауза</span>';
+                fadeIn();
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
             }
-            playing = !playing;
+            isPlaying = !isPlaying;
         });
         
+        // АВТОСТАРТ ПРИ ЗАГРУЗКЕ
         window.addEventListener('load', () => {
             music.play().then(() => {
-                playing = true;
-                btn.innerHTML = '<i class="fas fa-pause"></i> <span>Пауза</span>';
+                isPlaying = true;
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                fadeIn();
             }).catch(() => {});
         });
     </script>
