@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Айбек & Айгерим | Ар-деко</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            color: #1a1a1a;
+            background: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+            position: relative;
+        }
+        
+        /* Геометрический фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(191, 158, 95, 0.03) 0px, rgba(191, 158, 95, 0.03) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(135deg, rgba(191, 158, 95, 0.03) 0px, rgba(191, 158, 95, 0.03) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        /* ⭐⭐⭐ ГЕРОЙ ⭐⭐⭐ */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+        
+        /* Геометрический оверлей */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(191, 158, 95, 0.1) 0px, rgba(191, 158, 95, 0.1) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(135deg, rgba(191, 158, 95, 0.1) 0px, rgba(191, 158, 95, 0.1) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            z-index: 2;
+            width: 100%;
+            position: relative;
+        }
+        
+        .hero-pre {
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            letter-spacing: 8px;
+            margin-bottom: clamp(15px, 3vw, 20px);
+            color: #bf9e5f;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        
+        .hero-names {
+            font-size: clamp(2.8rem, 9vw, 5rem);
+            font-weight: 600;
+            margin-bottom: clamp(15px, 3vw, 20px);
+            line-height: 1.2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(5px, 2vw, 15px);
+        }
+        
+        .hero-and {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            color: #bf9e5f;
+            font-weight: 400;
+        }
+        
+        .hero-date {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            font-weight: 400;
+            margin-bottom: clamp(20px, 5vw, 30px);
+            font-style: italic;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* ⭐⭐⭐ ТАЙМЕР ⭐⭐⭐ */
+        .timer-section {
+            margin: clamp(20px, 5vw, 40px) 0;
+            border: 2px solid #bf9e5f;
+            padding: clamp(15px, 3vw, 30px) clamp(10px, 2vw, 20px);
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: clamp(15px, 4vw, 40px);
+            flex-wrap: wrap;
+        }
+        
+        .timer-item {
+            text-align: center;
+            min-width: clamp(50px, 15vw, 80px);
+        }
+        
+        .timer-number {
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 300;
+            color: #bf9e5f;
+            line-height: 1;
+        }
+        
+        .timer-label {
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: clamp(0.6rem, 2vw, 0.8rem);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: clamp(5px, 1vw, 8px);
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .location-badge {
+            display: inline-block;
+            margin-top: clamp(20px, 4vw, 30px);
+            padding: clamp(8px, 2vw, 12px) clamp(20px, 5vw, 30px);
+            border: 2px solid #bf9e5f;
+            color: white;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            font-family: 'Inter', 'Arial', sans-serif;
+            letter-spacing: 2px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* ⭐⭐⭐ СЕКЦИИ ⭐⭐⭐ */
+        .section {
+            padding: clamp(50px, 12vw, 100px) 0;
+            width: 100%;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+        }
+        
+        .section-subtitle {
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            text-align: center;
+            color: #bf9e5f;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: clamp(20px, 4vw, 30px);
+            font-weight: 500;
+        }
+        
+        .section-divider {
+            width: 100px;
+            height: 2px;
+            background: #bf9e5f;
+            margin: 0 auto clamp(30px, 8vw, 50px);
+        }
+        
+        /* ⭐⭐⭐ МЕСТО ПРОВЕДЕНИЯ ⭐⭐⭐ */
+        .venue-section {
+            background: #fafafa;
+        }
+        
+        .venue-card {
+            text-align: center;
+            margin-bottom: clamp(20px, 5vw, 40px);
+            border: 2px solid #bf9e5f;
+            padding: clamp(25px, 6vw, 40px);
+            background: white;
+        }
+        
+        .venue-name {
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .venue-address {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .venue-time {
+            color: #bf9e5f;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-family: 'Inter', 'Arial', sans-serif;
+            letter-spacing: 2px;
+        }
+        
+        /* ⭐⭐⭐ КАРТА ⭐⭐⭐ */
+        .map-container {
+            margin: clamp(20px, 5vw, 40px) 0;
+            border: 2px solid #bf9e5f;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: clamp(200px, 40vw, 350px);
+            border: 0;
+        }
+        
+        /* ⭐⭐⭐ КНОПКИ КАРТ ⭐⭐⭐ */
+        .map-buttons {
+            display: flex;
+            gap: clamp(10px, 2vw, 15px);
+            justify-content: center;
+            margin: clamp(15px, 4vw, 30px) 0;
+            flex-wrap: wrap;
+        }
+        
+        .map-btn {
+            font-family: 'Inter', 'Arial', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 30px);
+            background: transparent;
+            border: 2px solid #bf9e5f;
+            text-decoration: none;
+            color: #1a1a1a;
+            transition: all 0.3s;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .map-btn:hover {
+            background: #bf9e5f;
+            color: white;
+        }
+        
+        /* ⭐⭐⭐ RSVP БЛОК ⭐⭐⭐ */
+        .rsvp-box {
+            text-align: center;
+            margin-top: clamp(30px, 8vw, 60px);
+            padding: clamp(30px, 7vw, 50px) clamp(20px, 5vw, 40px);
+            background: white;
+            border: 2px solid #bf9e5f;
+        }
+        
+        .rsvp-title {
+            font-family: 'Inter', 'Arial', sans-serif;
+            color: #1a1a1a;
+            margin-bottom: clamp(15px, 3vw, 25px);
+            letter-spacing: 6px;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            font-weight: 500;
+        }
+        
+        .rsvp-button {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: clamp(12px, 3vw, 16px) clamp(25px, 6vw, 45px);
+            text-decoration: none;
+            border: 2px solid #bf9e5f;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-family: 'Inter', 'Arial', sans-serif;
+            letter-spacing: 4px;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .rsvp-button:hover {
+            background: #bf9e5f;
+            color: #1a1a1a;
+        }
+        
+        .organizer-name {
+            color: #666;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+        
+        /* ⭐⭐⭐ МУЗЫКА ⭐⭐⭐ */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+        
+        .music-btn {
+            font-family: 'Inter', 'Arial', sans-serif;
+            background: white;
+            border: 2px solid #bf9e5f;
+            padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 25px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1a1a1a;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .music-btn:hover {
+            background: #bf9e5f;
+            color: white;
+        }
+        
+        /* ⭐⭐⭐ ФУТЕР ⭐⭐⭐ */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: clamp(40px, 10vw, 70px) 20px;
+            width: 100%;
+            border-top: 2px solid #bf9e5f;
+        }
+        
+        .footer-names {
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            margin-bottom: 15px;
+            color: #bf9e5f;
+        }
+        
+        footer div {
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: rgba(255,255,255,0.8);
+        }
+        
+        @media (max-width: 600px) {
+            .hero-names {
+                flex-direction: column;
+            }
+            
+            .hero-and {
+                margin: 5px 0;
+            }
+            
+            .map-buttons {
+                flex-direction: column;
+            }
+            
+            .map-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .rsvp-button {
+                width: 100%;
+            }
+            
+            .music-player {
+                left: 20px;
+                right: 20px;
+            }
+            
+            .music-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+            .hero-names { font-size: 2.4rem; }
+            .timer-number { font-size: 2rem; }
+        }
+        
+        @media (max-width: 360px) {
+            html { font-size: 13px; }
+            .hero-names { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ГЕРОЙ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-pre">ART DECO WEDDING</div>
+            
+            <h1 class="hero-names">
+                <span class="hero-name">АЙБЕК</span>
+                <span class="hero-and">&</span>
+                <span class="hero-name">АЙГЕРИМ</span>
+            </h1>
+            
+            <div class="hero-date">26 июня 2026</div>
+            
+            <!-- ТАЙМЕР -->
+            <div class="timer-section">
+                <div class="timer-grid">
+                    <div class="timer-item">
+                        <div class="timer-number" id="days">00</div>
+                        <div class="timer-label">ДНЕЙ</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="hours">00</div>
+                        <div class="timer-label">ЧАСОВ</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="minutes">00</div>
+                        <div class="timer-label">МИНУТ</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="seconds">00</div>
+                        <div class="timer-label">СЕКУНД</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i> ОТЕЛЬ «РОЯЛЬ» • 18:00
+            </div>
+        </div>
+    </section>
+    
+    <!-- МЕСТО ПРОВЕДЕНИЯ -->
+    <section class="venue-section section">
+        <div class="container">
+            <h2 class="section-title">Место проведения</h2>
+            <div class="section-subtitle">VENUE</div>
+            <div class="section-divider"></div>
+            
+            <div class="venue-card">
+                <div class="venue-name">ОТЕЛЬ «РОЯЛЬ»</div>
+                <div class="venue-address">г. Алматы, пр. Достык, 150</div>
+                <div class="venue-time">СБОР ГОСТЕЙ В 18:00 • ЦЕРЕМОНИЯ В 19:00</div>
+            </div>
+            
+            <!-- КАРТА -->
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor" loading="lazy"></iframe>
+            </div>
+            
+            <!-- КНОПКИ КАРТ -->
+            <div class="map-buttons">
+                <a href="#" class="map-btn"><i class="fas fa-map"></i> Яндекс Карты</a>
+                <a href="#" class="map-btn"><i class="fab fa-google"></i> Google Maps</a>
+                <a href="#" class="map-btn"><i class="fas fa-location-dot"></i> 2GIS</a>
+            </div>
+            
+            <!-- КОНТАКТЫ -->
+            <div class="rsvp-box">
+                <div class="rsvp-title">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
+                <a href="tel:+77771234567" class="rsvp-button">
+                    <i class="fas fa-phone-alt"></i> +7 (777) 123-45-67
+                </a>
+                <div class="organizer-name">Айгуль, организатор</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="footer-names">АЙБЕК ✦ АЙГЕРИМ</div>
+        <div>26 июня 2026 • Алматы</div>
+        <div style="margin-top: 30px; font-style: italic;">Элегантность вне времени</div>
+    </footer>
+    
+    <!-- МУЗЫКА -->
+    <div class="music-player">
+        <button class="music-btn" id="musicToggle">
+            <i class="fas fa-music"></i> <span>Джаз</span>
+        </button>
+        <audio id="bgMusic" loop preload="auto">
+            <source src="https://assets.mixkit.co/music/493/493.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <script>
+        function updateTimer() {
+            const wedding = new Date('2026-06-26T18:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = wedding - now;
+            
+            document.getElementById('days').textContent = Math.floor(diff/(1000*60*60*24)).toString().padStart(2,'0');
+            document.getElementById('hours').textContent = Math.floor((diff%(1000*60*60*24))/(1000*60*60)).toString().padStart(2,'0');
+            document.getElementById('minutes').textContent = Math.floor((diff%(1000*60*60))/(1000*60)).toString().padStart(2,'0');
+            document.getElementById('seconds').textContent = Math.floor((diff%(1000*60))/1000).toString().padStart(2,'0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+        
+        let playing = false;
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicToggle');
+        
+        btn.addEventListener('click', () => {
+            if(playing) {
+                music.pause();
+                btn.innerHTML = '<i class="fas fa-music"></i> <span>Джаз</span>';
+            } else {
+                music.play();
+                btn.innerHTML = '<i class="fas fa-pause"></i> <span>Пауза</span>';
+            }
+            playing = !playing;
+        });
+        
+        window.addEventListener('load', () => {
+            music.play().then(() => {
+                playing = true;
+                btn.innerHTML = '<i class="fas fa-pause"></i> <span>Пауза</span>';
+            }).catch(() => {});
+        });
+    </script>
+</body>
+</html>
