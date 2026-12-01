@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Айбек & Айгерим | Ар-деко</title>
+    <title id="pageTitle">Айбек & Айгерим | Ар-деко</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +30,6 @@
             position: relative;
         }
         
-        /* Геометрический фон */
         body::before {
             content: '';
             position: fixed;
@@ -52,7 +51,6 @@
             width: 100%;
         }
         
-        /* ⭐⭐⭐ ГЕРОЙ ⭐⭐⭐ */
         .hero {
             min-height: 100vh;
             background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
@@ -75,7 +73,6 @@
             }
         }
         
-        /* Геометрический оверлей */
         .hero::after {
             content: '';
             position: absolute;
@@ -133,7 +130,6 @@
             color: rgba(255,255,255,0.9);
         }
         
-        /* ⭐⭐⭐ ТАЙМЕР ⭐⭐⭐ */
         .timer-section {
             margin: clamp(20px, 5vw, 40px) 0;
             border: 2px solid #bf9e5f;
@@ -184,7 +180,6 @@
             backdrop-filter: blur(5px);
         }
         
-        /* ⭐⭐⭐ СЕКЦИИ ⭐⭐⭐ */
         .section {
             padding: clamp(50px, 12vw, 100px) 0;
             width: 100%;
@@ -204,7 +199,7 @@
             font-size: clamp(0.7rem, 2vw, 0.9rem);
             text-align: center;
             color: #bf9e5f;
-            letter-spacing: 6px;
+            letter-spacing: 5px;
             text-transform: uppercase;
             margin-bottom: clamp(20px, 4vw, 30px);
             font-weight: 500;
@@ -217,7 +212,6 @@
             margin: 0 auto clamp(30px, 8vw, 50px);
         }
         
-        /* ⭐⭐⭐ МЕСТО ПРОВЕДЕНИЯ ⭐⭐⭐ */
         .venue-section {
             background: #fafafa;
         }
@@ -250,7 +244,6 @@
             letter-spacing: 2px;
         }
         
-        /* ⭐⭐⭐ КАРТА ⭐⭐⭐ */
         .map-container {
             margin: clamp(20px, 5vw, 40px) 0;
             border: 2px solid #bf9e5f;
@@ -262,7 +255,6 @@
             border: 0;
         }
         
-        /* ⭐⭐⭐ КНОПКИ КАРТ (ИСПРАВЛЕННЫЕ ССЫЛКИ) ⭐⭐⭐ */
         .map-buttons {
             display: flex;
             gap: clamp(10px, 2vw, 15px);
@@ -292,7 +284,6 @@
             color: white;
         }
         
-        /* ⭐⭐⭐ RSVP БЛОК ⭐⭐⭐ */
         .rsvp-box {
             text-align: center;
             margin-top: clamp(30px, 8vw, 60px);
@@ -305,7 +296,7 @@
             font-family: 'Inter', 'Arial', sans-serif;
             color: #1a1a1a;
             margin-bottom: clamp(15px, 3vw, 25px);
-            letter-spacing: 6px;
+            letter-spacing: 4px;
             font-size: clamp(0.8rem, 2.5vw, 1rem);
             font-weight: 500;
         }
@@ -319,7 +310,7 @@
             border: 2px solid #bf9e5f;
             font-size: clamp(1rem, 3vw, 1.3rem);
             font-family: 'Inter', 'Arial', sans-serif;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
             transition: all 0.3s;
             margin-bottom: 15px;
         }
@@ -334,8 +325,56 @@
             font-size: clamp(0.9rem, 2.5vw, 1rem);
             font-family: 'Inter', 'Arial', sans-serif;
         }
+
+        .wa-rsvp-box {
+            max-width: 420px;
+            margin: 24px auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guest-name-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #bf9e5f;
+            background: #fafafa;
+            color: #1a1a1a;
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: background-color 0.2s;
+        }
+
+        .guest-name-input:focus {
+            background: #ffffff;
+        }
+
+        .wa-confirm-btn {
+            font-family: 'Inter', 'Arial', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 24px;
+            background: #bf9e5f;
+            color: #1a1a1a;
+            border: 2px solid #bf9e5f;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .wa-confirm-btn:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
         
-        /* ⭐⭐⭐ КРУГЛАЯ КНОПКА МУЗЫКИ ⭐⭐⭐ */
         .music-player {
             position: fixed;
             bottom: 30px;
@@ -369,7 +408,6 @@
             display: none;
         }
         
-        /* ⭐⭐⭐ ФУТЕР ⭐⭐⭐ */
         footer {
             background: #1a1a1a;
             color: white;
@@ -439,17 +477,17 @@
 </head>
 <body>
     <!-- ГЕРОЙ -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
         <div class="hero-content">
-            <div class="hero-pre">ART DECO WEDDING</div>
+            <div class="hero-pre" id="heroPre">ART DECO WEDDING</div>
             
-            <h1 class="hero-names">
+            <h1 class="hero-names" id="heroNames">
                 <span>АЙБЕК</span>
                 <span class="hero-and">&</span>
                 <span>АЙГЕРИМ</span>
             </h1>
             
-            <div class="hero-date">26 июня 2026</div>
+            <div class="hero-date" id="heroDate">27 июня 2027</div>
             
             <!-- ТАЙМЕР -->
             <div class="timer-section">
@@ -473,120 +511,343 @@
                 </div>
             </div>
             
-            <div class="location-badge">
-                <i class="fas fa-map-marker-alt"></i> ОТЕЛЬ «РОЯЛЬ» • 18:00
+            <div class="location-badge" id="heroLocation">
+                <i class="fas fa-map-marker-alt"></i> <span>ОТЕЛЬ «РОЯЛЬ» • 18:00</span>
             </div>
         </div>
     </section>
     
     <!-- МЕСТО ПРОВЕДЕНИЯ -->
-    <section class="venue-section section">
+    <section class="venue-section section" id="venueSection">
         <div class="container">
-            <h2 class="section-title">Место проведения</h2>
-            <div class="section-subtitle">VENUE</div>
+            <h2 class="section-title" id="venueSectionTitle">Место проведения</h2>
+            <div class="section-subtitle" id="venueSubtitle">КАК ДОБРАТЬСЯ</div>
             <div class="section-divider"></div>
             
             <div class="venue-card">
-                <div class="venue-name">ОТЕЛЬ «РОЯЛЬ»</div>
-                <div class="venue-address">г. Алматы, пр. Достык, 150</div>
-                <div class="venue-time">СБОР ГОСТЕЙ В 18:00 • ЦЕРЕМОНИЯ В 19:00</div>
+                <div class="venue-name" id="venueName">ОТЕЛЬ «РОЯЛЬ»</div>
+                <div class="venue-address" id="venueAddress">г. Алматы, пр. Достык, 150</div>
+                <div class="venue-time" id="venueTime">СБОР ГОСТЕЙ В 18:00 • ЦЕРЕМОНИЯ В 19:00</div>
             </div>
             
             <!-- КАРТА -->
-            <div class="map-container">
-                <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor" loading="lazy"></iframe>
+            <div class="map-container" id="mapContainer">
+                <iframe id="mapIframe" src="" loading="lazy"></iframe>
             </div>
             
-            <!-- КНОПКИ КАРТ (ИСПРАВЛЕННЫЕ ССЫЛКИ) -->
+            <!-- КНОПКИ КАРТ -->
             <div class="map-buttons">
-                <a href="https://yandex.ru/maps/?text=Алматы%20Достык%20150" target="_blank" class="map-btn"><i class="fas fa-map"></i> Яндекс Карты</a>
-                <a href="https://www.google.com/maps/search/?api=1&query=Достык+150+Алматы" target="_blank" class="map-btn"><i class="fab fa-google"></i> Google Maps</a>
-                <a href="https://2gis.kz/almaty/search/Достык%20150" target="_blank" class="map-btn"><i class="fas fa-location-dot"></i> 2GIS</a>
+                <a id="btnYandex" href="#" target="_blank" rel="noopener noreferrer" class="map-btn"><i class="fas fa-map"></i> Яндекс Карты</a>
+                <a id="btnGoogle" href="#" target="_blank" rel="noopener noreferrer" class="map-btn"><i class="fab fa-google"></i> Google Maps</a>
+                <a id="btn2gis" href="#" target="_blank" rel="noopener noreferrer" class="map-btn"><i class="fas fa-location-dot"></i> 2GIS</a>
             </div>
             
-            <!-- КОНТАКТЫ -->
-            <div class="rsvp-box">
-                <div class="rsvp-title">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
-                <a href="tel:+77771234567" class="rsvp-button">
-                    <i class="fas fa-phone-alt"></i> +7 (777) 123-45-67
+            <!-- КОНТАКТЫ И WHATSAPP -->
+            <div class="rsvp-box" id="contactBox">
+                <div class="rsvp-title" id="contactTitle">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
+                <a id="contactPhoneLink" href="#" target="_blank" rel="noopener noreferrer" class="rsvp-button">
+                    <i class="fab fa-whatsapp"></i> <span id="contactPhoneText">+7 (777) 123-45-67</span>
                 </a>
-                <div class="organizer-name">Айгуль, организатор</div>
+                <div class="organizer-name" id="contactRole">Айгуль, организатор</div>
+
+                <div class="wa-rsvp-box">
+                    <input
+                        type="text"
+                        id="guestFullName"
+                        class="guest-name-input"
+                        placeholder="Фамилия и имя"
+                        autocomplete="name"
+                    >
+                    <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="wa-confirm-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Подтвердить в WhatsApp</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
     
     <!-- ФУТЕР -->
     <footer>
-        <div class="footer-names">АЙБЕК ✦ АЙГЕРИМ</div>
-        <div>26 июня 2026 • Алматы</div>
-        <div style="margin-top: 30px; font-style: italic;">Элегантность вне времени</div>
+        <div class="footer-names" id="footerNames">АЙБЕК ✦ АЙГЕРИМ</div>
+        <div id="footerDateCity">27 июня 2027 • Алматы</div>
+        <div id="footerQuote" style="margin-top: 30px; font-style: italic;">Элегантность вне времени</div>
     </footer>
     
-    <!-- ⭐⭐⭐ КРУГЛАЯ КНОПКА МУЗЫКИ ⭐⭐⭐ -->
-    <div class="music-player">
-        <button class="music-btn" id="musicToggle">
+    <!-- КРУГЛАЯ КНОПКА МУЗЫКИ -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-btn" id="musicToggle" type="button">
             <i class="fas fa-music"></i>
         </button>
-        <audio id="bgMusic" loop preload="auto">
-            <source src="https://assets.mixkit.co/music/672/672.mp3" type="audio/mpeg">
+        <audio id="bgMusic" loop preload="none">
+            <source id="musicSource" src="" type="audio/mpeg">
         </audio>
     </div>
     
     <script>
-        // ТАЙМЕР
-        function updateTimer() {
-            const wedding = new Date('2026-06-26T18:00:00').getTime();
-            const now = new Date().getTime();
-            const diff = wedding - now;
-            
-            document.getElementById('days').textContent = Math.floor(diff/(1000*60*60*24)).toString().padStart(2,'0');
-            document.getElementById('hours').textContent = Math.floor((diff%(1000*60*60*24))/(1000*60*60)).toString().padStart(2,'0');
-            document.getElementById('minutes').textContent = Math.floor((diff%(1000*60*60))/(1000*60)).toString().padStart(2,'0');
-            document.getElementById('seconds').textContent = Math.floor((diff%(1000*60))/1000).toString().padStart(2,'0');
+        const EVENT_CONFIG = {
+            pageTitle: "Айбек & Айгерим | Ар-деко",
+
+            hero: {
+                pre: "ART DECO WEDDING",
+                namesHtml: '<span>АЙБЕК</span><span class="hero-and">&</span><span>АЙГЕРИМ</span>',
+                dateText: "27 июня 2027",
+                locationText: "ОТЕЛЬ «РОЯЛЬ» • 18:00",
+                bgImage: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1600"
+            },
+
+            eventDateIso: "2027-06-27T18:00:00",
+
+            venue: {
+                title: "Место проведения",
+                subtitle: "КАК ДОБРАТЬСЯ",
+                name: "ОТЕЛЬ «РОЯЛЬ»",
+                address: "г. Алматы, пр. Достык, 150",
+                timeText: "СБОР ГОСТЕЙ В 18:00 • ЦЕРЕМОНИЯ В 19:00",
+                mapEmbedUrl: "https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor",
+                links: {
+                    yandex: "https://yandex.ru/maps/?text=Алматы%20Достык%20150",
+                    google: "https://www.google.com/maps/search/?api=1&query=Достык+150+Алматы",
+                    twoGis: "https://2gis.kz/almaty/search/Достык%20150"
+                }
+            },
+
+            contact: {
+                title: "ПОДТВЕРДИТЕ ПРИСУТСТВИЕ",
+                phoneDisplay: "+7 (777) 123-45-67",
+                waPhone: "77771234567",
+                roleText: "Айгуль, организатор",
+                placeholderName: "Фамилия и имя",
+                waButtonText: "Подтвердить в WhatsApp",
+                messageWithName: "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.",
+                messageWithoutName: "Здравствуйте! Буду на свадьбе 27 июня 2027."
+            },
+
+            footer: {
+                names: "АЙБЕК ✦ АЙГЕРИМ",
+                dateAndCity: "27 июня 2027 • Алматы",
+                quote: "Элегантность вне времени"
+            },
+
+            music: {
+                enabled: true,
+                url: "https://assets.mixkit.co/music/672/672.mp3",
+                fadeStep: 0.05,
+                fadeIntervalMs: 100
+            }
+        };
+
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined) el.textContent = val;
         }
+
+        function setHtml(id, val) {
+            const el = document.getElementById(id);
+            if (el && val !== undefined) el.innerHTML = val;
+        }
+
+        function buildWhatsAppUrl() {
+            const { contact } = EVENT_CONFIG;
+            const rawDigits = String(contact?.waPhone || contact?.phoneDisplay || "").replace(/\D/g, "");
+            if (!rawDigits) return "#";
+
+            const inputEl = document.getElementById("guestFullName");
+            const guestName = inputEl ? inputEl.value.trim() : "";
+
+            const template = guestName
+                ? (contact?.messageWithName || "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.")
+                : (contact?.messageWithoutName || "Здравствуйте! Буду на свадьбе 27 июня 2027.");
+
+            const finalText = template.replace("{name}", guestName);
+            return `https://wa.me/${rawDigits}?text=${encodeURIComponent(finalText)}`;
+        }
+
+        function syncWhatsAppLinks() {
+            const waUrl = buildWhatsAppUrl();
+            const phoneLink = document.getElementById("contactPhoneLink");
+            const waBtn = document.getElementById("waConfirmBtn");
+
+            if (phoneLink) phoneLink.href = waUrl;
+            if (waBtn) waBtn.href = waUrl;
+        }
+
+        (function applyConfig() {
+            const { pageTitle, hero, venue, contact, footer, music } = EVENT_CONFIG;
+
+            if (pageTitle) document.title = pageTitle;
+
+            setText("heroPre", hero?.pre);
+            setHtml("heroNames", hero?.namesHtml);
+            setText("heroDate", hero?.dateText);
+
+            const heroLocSpan = document.querySelector("#heroLocation span");
+            if (heroLocSpan && hero?.locationText) {
+                heroLocSpan.textContent = hero.locationText;
+            }
+
+            const heroSection = document.getElementById("heroSection");
+            if (heroSection && hero?.bgImage) {
+                heroSection.style.backgroundImage =
+                    `linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('${hero.bgImage}')`;
+            }
+
+            if (venue) {
+                setText("venueSectionTitle", venue.title);
+                setText("venueSubtitle", venue.subtitle);
+                setText("venueName", venue.name);
+                setText("venueAddress", venue.address);
+                setText("venueTime", venue.timeText);
+
+                const mapContainer = document.getElementById("mapContainer");
+                const mapIframe = document.getElementById("mapIframe");
+                if (mapContainer && mapIframe) {
+                    if (venue.mapEmbedUrl) {
+                        mapIframe.src = venue.mapEmbedUrl;
+                        mapContainer.style.display = "";
+                    } else {
+                        mapContainer.style.display = "none";
+                    }
+                }
+
+                const btnYandex = document.getElementById("btnYandex");
+                const btnGoogle = document.getElementById("btnGoogle");
+                const btn2gis = document.getElementById("btn2gis");
+                if (btnYandex && venue.links?.yandex) btnYandex.href = venue.links.yandex;
+                if (btnGoogle && venue.links?.google) btnGoogle.href = venue.links.google;
+                if (btn2gis && venue.links?.twoGis) btn2gis.href = venue.links.twoGis;
+            }
+
+            if (contact) {
+                setText("contactTitle", contact.title);
+                setText("contactPhoneText", contact.phoneDisplay);
+                setText("contactRole", contact.roleText);
+
+                const inputEl = document.getElementById("guestFullName");
+                if (inputEl && contact.placeholderName) {
+                    inputEl.placeholder = contact.placeholderName;
+                }
+
+                const waBtnSpan = document.querySelector("#waConfirmBtn span");
+                if (waBtnSpan && contact.waButtonText) {
+                    waBtnSpan.textContent = contact.waButtonText;
+                }
+            }
+
+            syncWhatsAppLinks();
+
+            if (footer) {
+                setText("footerNames", footer.names);
+                setText("footerDateCity", footer.dateAndCity);
+                setText("footerQuote", footer.quote);
+            }
+
+            const musicPlayer = document.getElementById("musicPlayer");
+            const musicSource = document.getElementById("musicSource");
+            const bgMusic = document.getElementById("bgMusic");
+            if (musicPlayer && bgMusic) {
+                if (!music?.enabled || !music?.url) {
+                    musicPlayer.style.display = "none";
+                } else if (musicSource) {
+                    musicSource.src = music.url;
+                    bgMusic.load();
+                }
+            }
+        })();
+
+        const guestNameInput = document.getElementById("guestFullName");
+        const phoneLinkEl = document.getElementById("contactPhoneLink");
+        const waConfirmBtnEl = document.getElementById("waConfirmBtn");
+
+        if (guestNameInput) {
+            guestNameInput.addEventListener("input", syncWhatsAppLinks);
+        }
+        if (phoneLinkEl) {
+            phoneLinkEl.addEventListener("click", syncWhatsAppLinks);
+        }
+        if (waConfirmBtnEl) {
+            waConfirmBtnEl.addEventListener("click", syncWhatsAppLinks);
+        }
+
+        function updateTimer() {
+            const wedding = new Date(EVENT_CONFIG.eventDateIso).getTime();
+            const diff = wedding - Date.now();
+
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+            if (Number.isNaN(wedding) || diff <= 0) {
+                daysEl.textContent = "00";
+                hoursEl.textContent = "00";
+                minutesEl.textContent = "00";
+                secondsEl.textContent = "00";
+                return;
+            }
+
+            daysEl.textContent = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, "0");
+            hoursEl.textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, "0");
+            minutesEl.textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, "0");
+            secondsEl.textContent = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, "0");
+        }
+
         updateTimer();
         setInterval(updateTimer, 1000);
-        
-        // МУЗЫКА С ПЛАВНЫМ НАРАСТАНИЕМ
+
         let isPlaying = false;
-        const music = document.getElementById('bgMusic');
-        const btn = document.getElementById('musicToggle');
-        
-        // Устанавливаем начальную громкость
-        music.volume = 0;
-        
-        function fadeIn() {
-            let volume = 0;
-            const interval = setInterval(() => {
-                if (volume < 1) {
-                    volume += 0.05;
-                    music.volume = volume;
-                } else {
-                    clearInterval(interval);
-                }
-            }, 100);
-        }
-        
-        btn.addEventListener('click', () => {
-            if (isPlaying) {
-                music.pause();
-                btn.innerHTML = '<i class="fas fa-music"></i>';
-            } else {
-                music.play();
-                fadeIn();
-                btn.innerHTML = '<i class="fas fa-pause"></i>';
+        let fadeTimer = null;
+        const music = document.getElementById("bgMusic");
+        const btn = document.getElementById("musicToggle");
+
+        function stopFade() {
+            if (fadeTimer) {
+                clearInterval(fadeTimer);
+                fadeTimer = null;
             }
-            isPlaying = !isPlaying;
-        });
-        
-        // АВТОСТАРТ ПРИ ЗАГРУЗКЕ
-        window.addEventListener('load', () => {
-            music.play().then(() => {
-                isPlaying = true;
-                btn.innerHTML = '<i class="fas fa-pause"></i>';
-                fadeIn();
-            }).catch(() => {});
-        });
+        }
+
+        function fadeIn() {
+            stopFade();
+            if (!music) return;
+            let volume = 0;
+            music.volume = 0;
+            const step = EVENT_CONFIG.music?.fadeStep || 0.05;
+            const intervalMs = EVENT_CONFIG.music?.fadeIntervalMs || 100;
+
+            fadeTimer = setInterval(() => {
+                if (!music || music.paused) {
+                    stopFade();
+                    return;
+                }
+                volume = Math.min(1, Number((volume + step).toFixed(2)));
+                music.volume = volume;
+                if (volume >= 1) {
+                    stopFade();
+                }
+            }, intervalMs);
+        }
+
+        if (music && btn) {
+            btn.addEventListener("click", () => {
+                if (isPlaying) {
+                    stopFade();
+                    music.pause();
+                    btn.innerHTML = '<i class="fas fa-music"></i>';
+                    isPlaying = false;
+                } else {
+                    music.play().then(() => {
+                        btn.innerHTML = '<i class="fas fa-pause"></i>';
+                        isPlaying = true;
+                        fadeIn();
+                    }).catch(() => {
+                        btn.innerHTML = '<i class="fas fa-music"></i>';
+                        isPlaying = false;
+                    });
+                }
+            });
+        }
     </script>
 </body>
 </html>
